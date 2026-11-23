@@ -1,0 +1,65 @@
+{
+    "name": "@techbykyle/almost-easy",
+    "version": "0.0.1",
+    "description": "React components and icons with opt-in stylesheets",
+    "keywords": [
+        "react",
+        "components",
+        "icons",
+        "svg",
+        "css",
+        "ui",
+        "design-system"
+    ],
+    "homepage": "https://almost-easy.techbykyle.com",
+    "bugs": {
+        "url": "https://github.com/techbykyle/almost-easy/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/techbykyle/almost-easy.git"
+    },
+    "license": "MIT",
+    "author": "Kyle Melik <kyle@techbykyle.com>",
+    "type": "module",
+    "packageManager": "npm@11.20.0",
+    "exports": {
+        ".": "./dist/index.js",
+        "./icons": "./dist/icons/index.js",
+        "./global.css": "./src/styles/global.css",
+        "./button.css": "./src/button/button.css",
+        "./icon.css": "./src/icons/icon.css",
+        "./styles.css": "./src/styles/styles.css",
+        "./package.json": "./package.json"
+    },
+    "files": [
+        "dist",
+        "src/**/*.css"
+    ],
+    "sideEffects": [
+        "**/*.css"
+    ],
+    "publishConfig": {
+        "access": "public"
+    },
+    "scripts": {
+        "build": "vite build",
+        "build:guide": "vite build guide --base ./",
+        "check": "npm run lint && npm test",
+        "dev": "vite serve guide",
+        "format": "biome check --write .",
+        "lint": "biome check .",
+        "prepack": "npm run build",
+        "test": "node --test test/*.test.mjs"
+    },
+    "peerDependencies": {
+        "react": "^19.3.0"
+    },
+    "devDependencies": {
+        "@biomejs/biome": "2.6.8",
+        "playwright": "1.64.1",
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "vite": "8.3.8"
+    }
+}

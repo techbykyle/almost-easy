@@ -1,0 +1,19 @@
+@layer almost-easy {
+    .ae-icon {
+        display: inline-block;
+        flex: none;
+        inline-size: 1em;
+        block-size: 1em;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        vertical-align: -0.125em;
+    }
+
+    .ae-icon-cutout {
+        fill: currentColor;
+        stroke: none;
+    }
+}

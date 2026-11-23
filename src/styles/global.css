@@ -1,0 +1,42 @@
+@layer almost-easy {
+    :where(:root) {
+        --ae-squircle-radius: 1em;
+        --ae-squircle-radius-scale: 0.5;
+        --ae-squircle-shape: squircle;
+    }
+
+    @supports (corner-shape: squircle) {
+        :where(:root) {
+            --ae-squircle-radius-scale: 1;
+        }
+    }
+
+    .ae-squircle {
+        border-radius: calc(var(--ae-squircle-radius) * var(--ae-squircle-radius-scale));
+        corner-shape: var(--ae-squircle-shape);
+    }
+
+    @supports (color: light-dark(white, black)) {
+        :where(:root) {
+            --ae-color-surface: light-dark(oklch(0.959 0.007 248), oklch(0.19 0.025 255));
+            --ae-color-text: light-dark(oklch(0.21 0.025 255), oklch(0.914 0.013 256));
+            --ae-color-action: light-dark(oklch(0.49 0.19 259), oklch(0.474 0.2 262));
+            --ae-color-on-action: light-dark(oklch(1 0 0), oklch(0.886 0.048 259));
+            --ae-color-disabled-surface: light-dark(oklch(0.864 0.019 258), oklch(0.29 0.022 258));
+            --ae-color-disabled-text: light-dark(oklch(0.45 0.025 258), oklch(0.706 0.023 259));
+            --ae-color-focus: light-dark(oklch(0.49 0.19 259), oklch(0.75 0.13 258));
+        }
+    }
+
+    :where(:root, [data-ae-mode="system"]) {
+        color-scheme: light dark;
+    }
+
+    :where([data-ae-mode="light"]) {
+        color-scheme: light;
+    }
+
+    :where([data-ae-mode="dark"]) {
+        color-scheme: dark;
+    }
+}

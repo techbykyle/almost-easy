@@ -1,0 +1,137 @@
+@import "../src/styles/styles.css";
+
+body {
+    margin: 0;
+    background: var(--ae-color-surface);
+    color: var(--ae-color-text);
+    font-family: Inter, system-ui, sans-serif;
+}
+
+.ae-guide {
+    max-inline-size: 54rem;
+    margin-inline: auto;
+    padding: clamp(1.25rem, 5vw, 4rem);
+    --ae-guide-line: color-mix(in oklab, currentColor 18%, transparent);
+    --ae-guide-surface-secondary: color-mix(in oklab, var(--ae-color-surface) 88%, var(--ae-color-text));
+}
+
+.ae-guide header,
+.ae-guide-samples,
+.ae-guide-icons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.ae-guide header {
+    justify-content: space-between;
+    padding-block-end: 2rem;
+}
+
+.ae-guide header p,
+.ae-guide h1 {
+    margin: 0;
+}
+
+.ae-guide h1 {
+    font-size: clamp(2.25rem, 6vw, 3.5rem);
+    letter-spacing: -0.04em;
+}
+
+.ae-guide label {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+}
+
+.ae-guide select {
+    font: inherit;
+}
+
+.ae-guide section {
+    padding-block: 1.5rem;
+    border-block-start: 1px solid var(--ae-guide-line);
+}
+
+.ae-guide h2 {
+    margin-block: 0 1rem;
+    font-size: 1.25rem;
+}
+
+.ae-guide pre {
+    overflow-x: auto;
+    margin-block: 1rem 0;
+}
+
+.ae-guide-icons,
+.ae-guide-palette {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ae-guide-palette {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
+}
+
+.ae-guide-icons li,
+.ae-guide-palette li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.ae-guide-icons li {
+    padding: 0.625rem 0.875rem;
+    border-radius: 999px;
+    background: var(--ae-guide-surface-secondary);
+}
+
+.ae-guide-icons [data-direction="down"] .ae-icon {
+    rotate: 90deg;
+}
+
+.ae-guide-icons [data-direction="left"] .ae-icon {
+    rotate: 180deg;
+}
+
+.ae-guide-icons [data-direction="up"] .ae-icon {
+    rotate: -90deg;
+}
+
+.ae-guide-palette li::before {
+    content: "";
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    border: 1px solid var(--ae-guide-line);
+    border-radius: 0.375rem;
+    background: var(--ae-guide-swatch);
+}
+
+.ae-guide-palette [data-token="--ae-color-surface"] {
+    --ae-guide-swatch: var(--ae-color-surface);
+}
+.ae-guide-palette [data-token="--ae-guide-surface-secondary"] {
+    --ae-guide-swatch: var(--ae-guide-surface-secondary);
+}
+.ae-guide-palette [data-token="--ae-color-text"] {
+    --ae-guide-swatch: var(--ae-color-text);
+}
+.ae-guide-palette [data-token="--ae-color-action"] {
+    --ae-guide-swatch: var(--ae-color-action);
+}
+.ae-guide-palette [data-token="--ae-color-on-action"] {
+    --ae-guide-swatch: var(--ae-color-on-action);
+}
+.ae-guide-palette [data-token="--ae-color-disabled-surface"] {
+    --ae-guide-swatch: var(--ae-color-disabled-surface);
+}
+.ae-guide-palette [data-token="--ae-color-disabled-text"] {
+    --ae-guide-swatch: var(--ae-color-disabled-text);
+}
+.ae-guide-palette [data-token="--ae-color-focus"] {
+    --ae-guide-swatch: var(--ae-color-focus);
+}

@@ -1,0 +1,120 @@
+import { useEffect, useRef, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import * as icons from '../src/icons/index.js'
+import { Button } from '../src/index.js'
+
+const tokens = [
+    '--ae-color-surface',
+    '--ae-guide-surface-secondary',
+    '--ae-color-text',
+    '--ae-color-action',
+    '--ae-color-on-action',
+    '--ae-color-disabled-surface',
+    '--ae-color-disabled-text',
+    '--ae-color-focus'
+]
+const buttonExample = '<Button onClick={handleClick}>Click me</Button>'
+const { ArrowIcon, CheckIcon, ChevronIcon, CopyIcon } = icons
+
+function Buttons() {
+    const [clicks, setClicks] = useState(0)
+    const [copyFeedback, setCopyFeedback] = useState(null)
+    const latestCopy = useRef(0)
+
+    useEffect(() => {
+        if (copyFeedback?.copied) {
+            const timer = setTimeout(() => setCopyFeedback(null), 5000)
+            return () => clearTimeout(timer)
+        }
+    }, [copyFeedback])
+
+    async function copyExample() {
+        const attempt = ++latestCopy.current
+        let feedback
+        try {
+            await navigator.clipboard.writeText(buttonExample)
+            feedback = { copied: true, message: 'Copied' }
+        } catch {
+            feedback = { copied: false, message: 'Select the example below to copy it.' }
+        }
+        if (attempt === latestCopy.current) setCopyFeedback(feedback)
+    }
+
+    return (
+        <section>
+            <h2>Button</h2>
+            <div className="ae-guide-samples">
+                <Button onClick={() => setClicks((count) => count + 1)}>{clicks ? `Clicks · ${clicks}` : 'Click me'}</Button>
+                <Button onClick={copyExample}>
+                    {copyFeedback?.copied ? <CheckIcon /> : <CopyIcon />}
+                    Copy JSX
+                </Button>
+                <Button disabled>Disabled</Button>
+                <output>{copyFeedback?.message}</output>
+            </div>
+            <pre>
+                <code>{buttonExample}</code>
+            </pre>
+        </section>
+    )
+}
+
+function Guide() {
+    return (
+        <main className="ae-guide">
+            <header>
+                <div>
+                    <p>Almost Easy</p>
+                    <h1>Style guide</h1>
+                </div>
+                <label>
+                    Color mode
+                    <select
+                        defaultValue="system"
+                        onChange={(event) => {
+                            document.documentElement.dataset.aeMode = event.target.value
+                        }}
+                    >
+                        <option value="system">System</option>
+                        <option value="light">Light</option>
+                        <option value="dark">Dark</option>
+                    </select>
+                </label>
+            </header>
+            <Buttons />
+            <section>
+                <h2>Icons</h2>
+                <ul className="ae-guide-icons">
+                    {Object.entries(icons).map(([name, Icon]) => (
+                        <li key={name}>
+                            <Icon />
+                            <code>{name}</code>
+                        </li>
+                    ))}
+                </ul>
+                <h3>CSS rotation</h3>
+                <ul className="ae-guide-icons">
+                    {['Right', 'Down', 'Left', 'Up'].map((direction) => (
+                        <li key={direction} data-direction={direction.toLowerCase()}>
+                            <ChevronIcon />
+                            <ArrowIcon />
+                            {direction}
+                        </li>
+                    ))}
+                </ul>
+            </section>
+            <section>
+                <h2>Colors</h2>
+                <ul className="ae-guide-palette">
+                    {tokens.map((token) => (
+                        <li key={token} data-token={token}>
+                            <code>{token}</code>
+                        </li>
+                    ))}
+                </ul>
+            </section>
+        </main>
+    )
+}
+
+createRoot(document.getElementById('root')).render(<Guide />)

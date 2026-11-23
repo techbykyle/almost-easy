@@ -1,0 +1,65 @@
+@layer almost-easy {
+    .ae-button {
+        box-sizing: border-box;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5em;
+        min-inline-size: 44px;
+        min-block-size: 44px;
+        padding: 0.6em;
+        appearance: none;
+        border: 1px solid transparent;
+        border-radius: calc(var(--ae-squircle-radius) * var(--ae-squircle-radius-scale));
+        corner-shape: var(--ae-squircle-shape);
+        background-color: var(--ae-color-action);
+        color: var(--ae-color-on-action);
+        font: inherit;
+        font-weight: 600;
+        line-height: 1.25;
+        text-align: center;
+        vertical-align: middle;
+        cursor: pointer;
+    }
+
+    @media (hover: hover) {
+        .ae-button:enabled:hover {
+            background-color: var(--ae-color-action-hover, color-mix(in oklab, var(--ae-color-action) 88%, var(--ae-color-text)));
+        }
+    }
+
+    .ae-button:enabled:active {
+        background-color: var(--ae-color-action-active, color-mix(in oklab, var(--ae-color-action) 76%, var(--ae-color-text)));
+    }
+
+    .ae-button:focus-visible {
+        outline: 2px solid var(--ae-color-focus);
+        outline-offset: 2px;
+    }
+
+    .ae-button:disabled {
+        background-color: var(--ae-color-disabled-surface);
+        color: var(--ae-color-disabled-text);
+        cursor: not-allowed;
+    }
+
+    @media (forced-colors: active) {
+        .ae-button {
+            border-color: ButtonText;
+        }
+
+        .ae-button:enabled:is(:hover, :active) {
+            background-color: Highlight;
+            color: HighlightText;
+        }
+
+        .ae-button:focus-visible {
+            outline-color: Highlight;
+        }
+
+        .ae-button:disabled {
+            border-color: GrayText;
+            color: GrayText;
+        }
+    }
+}
