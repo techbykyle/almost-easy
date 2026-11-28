@@ -45,7 +45,7 @@ Button uses the shared corner properties directly in `button.css`. Use the same 
 }
 ```
 
-**Icons** are named exports from `@techbykyle/almost-easy/icons`. The set includes `AndroidIcon`, `ArrowIcon`, `ChannelIcon`, `CheckIcon`, `ChevronIcon`, `CommentBubbleIcon`, `CopyIcon`, `DesktopIcon`, `FolderIcon`, `IOSIcon`, `SearchIcon`, `ServerIcon`, and `WebIcon`. The phone icons share a frame, with a pill-shaped cutout on iOS and a circular cutout on Android. `WebIcon` depicts a Mac-style window with three title-bar controls.
+**Icons** are named exports from `@techbykyle/almost-easy/icons`. The set includes `AndroidIcon`, `ArrowIcon`, `ChannelIcon`, `CheckIcon`, `ChevronIcon`, `CommentBubbleIcon`, `CopyIcon`, `DesktopIcon`, `FolderIcon`, `IOSIcon`, `MoonIcon`, `SearchIcon`, `ServerIcon`, `SunIcon`, and `WebIcon`. The phone icons share a frame, with a pill-shaped cutout on iOS and a circular cutout on Android. `WebIcon` depicts a Mac-style window with three title-bar controls.
 
 Icons render inline SVG on a 24×24 grid, default to one em, draw with `currentColor`, and are decorative by default. Give an icon-only Button an accessible name, for example `<Button aria-label="Copy code"><CopyIcon /></Button>`. Give a meaningful standalone icon an `aria-label` or `aria-labelledby` to expose it as an image.
 
