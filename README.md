@@ -61,6 +61,30 @@ export function EmailPreference() {
 
 The checkbox uses the theme’s `--ae-color-accent` for its ring, fill, and glow. Set `color` on `.ae-checkbox` to change the checkmark. The fill and checkmark spin into place, or appear immediately when reduced motion is enabled. [Coding2GO’s checkbox animation](https://www.youtube.com/shorts/ohIBMJneOeE)
 
+**DropdownMenu** renders a native single-select control with squircle corners. Pass `<option>` or `<optgroup>` children and label the control just like a `<select>`. It displays the current selection and turns `CaretDownIcon` upward while the picker is open. The trigger uses the same solid fill and interaction colors as Button. Pass a theme color name such as `color="accent"` or `color="success"` to change the fill of both the trigger and the menu. For a custom theme token such as `--ae-color-brand`, use `color="brand"`.
+
+With a custom fill, browsers that support `contrast-color()` choose a light or dark foreground for the text and caret. Set `--ae-dropdown-text-color` on a surrounding element to supply your own foreground across browsers.
+
+In browsers with customizable select support, the borderless squircle menu is anchored to its own trigger. It opens below when there’s room and can flip above or align to the opposite edge to stay in view. Other browsers use their platform picker.
+
+```jsx
+import { DropdownMenu } from '@techbykyle/almost-easy'
+
+export function SortOrder() {
+    return (
+        <label>
+            Sort by
+            <DropdownMenu name="sort" defaultValue="updated" color="accent">
+                <option value="updated">Last updated</option>
+                <option value="name">Name</option>
+            </DropdownMenu>
+        </label>
+    )
+}
+```
+
+Use `defaultValue` for an initial choice or `value` and `onChange` for a controlled selection. Props such as `ref`, `name`, `required`, and `disabled` reach the select. For granular styles, import `global.css` and `dropdown-menu.css`. The latter includes the caret styles.
+
 **Oblong** renders a compact horizontal label as a `<span>` with the shared `.ae-squircle` corners. Pass text and icons as children in the order they should appear. The `size` prop accepts `small`, `medium` (default), or `large`. Text, library icons, and spacing scale together. For granular styles, import `global.css` and `oblong.css`, plus `icon.css` when using library icons.
 
 Pass an `onClick` handler to make the Oblong a native button with hover feedback and a keyboard focus ring. It defaults to `type="button"` and accepts standard button props such as `disabled` and `aria-pressed`.
@@ -114,18 +138,18 @@ body {
 }
 ```
 
-All library rules live in `@layer almost-easy`, so ordinary unlayered rules in the site’s stylesheet can override `.ae-button`, `.ae-checkbox`, `.ae-oblong`, and `.ae-icon` directly. A preference picker can change attributes on the document element. Rendering the library requires no React provider.
+All library rules live in `@layer almost-easy`, so ordinary unlayered rules in the site’s stylesheet can override `.ae-button`, `.ae-checkbox`, `.ae-dropdown-menu`, `.ae-oblong`, and `.ae-icon` directly. A preference picker can change attributes on the document element. Rendering the library requires no React provider.
 
-| Custom property                                                | Used for                                                                                    |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `--ae-color-surface`, `--ae-color-text`                        | Page surface and foreground available to the site                                           |
-| `--ae-color-action`, `--ae-color-on-action`                    | Enabled Button background and foreground                                                    |
-| `--ae-color-action-hover`, `--ae-color-action-active`          | Optional Button state overrides. Defaults are derived from the local action and text colors |
-| `--ae-color-accent`                                            | Primary theme accent (teal), used by Checkbox                                               |
-| `--ae-color-accent-secondary`                                  | Secondary theme accent (violet)                                                             |
-| `--ae-color-error`, `--ae-color-warning`, `--ae-color-success` | Theme colors for error, warning, and success states                                         |
-| `--ae-color-disabled-surface`, `--ae-color-disabled-text`      | Disabled Button background and foreground                                                   |
-| `--ae-color-focus`                                             | Keyboard focus outline                                                                      |
+| Custom property                                                | Used for                                                               |
+| -------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `--ae-color-surface`, `--ae-color-text`                        | Page surface and foreground available to the site                      |
+| `--ae-color-action`, `--ae-color-on-action`                    | Default Button and DropdownMenu background and foreground              |
+| `--ae-color-action-hover`, `--ae-color-action-active`          | Optional hover and active colors for controls using the action palette |
+| `--ae-color-accent`                                            | Primary theme accent (teal), used by Checkbox                          |
+| `--ae-color-accent-secondary`                                  | Secondary theme accent (violet)                                        |
+| `--ae-color-error`, `--ae-color-warning`, `--ae-color-success` | Theme colors for error, warning, and success states                    |
+| `--ae-color-disabled-surface`, `--ae-color-disabled-text`      | Disabled control background and foreground                             |
+| `--ae-color-focus`                                             | Keyboard focus outline                                                 |
 
 ## Local style guide
 

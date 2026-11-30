@@ -20,6 +20,63 @@ async function openGuide(t) {
     return page
 }
 
+test('DropdownMenu examples keep each caption on one line and each control inside its label', async (t) => {
+    const page = await openGuide(t)
+    const examples = page.locator('section').filter({ has: page.getByRole('heading', { name: 'DropdownMenu' }) })
+    const labels = examples.locator('label')
+    await labels.first().waitFor()
+
+    for (const width of [375, 768, 1280]) {
+        await page.setViewportSize({ width, height: 900 })
+        for (const label of await labels.all()) {
+            const { caption, lines, contained } = await label.evaluate((element) => {
+                const text = document.createTreeWalker(element, NodeFilter.SHOW_TEXT).nextNode()
+                const range = document.createRange()
+                range.selectNodeContents(text)
+                const bounds = element.getBoundingClientRect()
+                const control = element.control.getBoundingClientRect()
+                return {
+                    caption: text.textContent.trim(),
+                    lines: range.getClientRects().length,
+                    contained: control.left >= bounds.left - 1 && control.right <= Math.min(bounds.right, innerWidth) + 1
+                }
+            })
+            assert.equal(lines, 1, `${caption} wraps at ${width}px`)
+            assert.ok(contained, `${caption} control overflows at ${width}px`)
+        }
+    }
+})
+
+test('DropdownMenu centers its selected text and caret as the trigger grows', async (t) => {
+    const page = await openGuide(t)
+    const selector = 'select[name="sort"]'
+    const menu = page.locator(selector)
+    const label = await menu.locator('option:checked').textContent()
+    const session = await page.context().newCDPSession(page)
+    const { root } = await session.send('DOM.getDocument')
+    const { nodeId } = await session.send('DOM.querySelector', { nodeId: root.nodeId, selector })
+    const { node } = await session.send('DOM.describeNode', { nodeId, depth: -1, pierce: true })
+    const findLabel = (node) => (node.nodeValue === label ? node : node.children?.map(findLabel).find(Boolean))
+    const renderedLabel = node.shadowRoots?.map(findLabel).find(Boolean)
+    assert.ok(renderedLabel, `Expected the native trigger to render "${label}"`)
+
+    for (const minBlockSize of ['', '60px']) {
+        const { trigger, caret } = await menu.evaluate((element, minBlockSize) => {
+            element.style.minBlockSize = minBlockSize
+            return {
+                trigger: element.getBoundingClientRect().toJSON(),
+                caret: element.nextElementSibling.getBoundingClientRect().toJSON()
+            }
+        }, minBlockSize)
+        const { model } = await session.send('DOM.getBoxModel', { backendNodeId: renderedLabel.backendNodeId })
+        const center = trigger.top + trigger.height / 2
+        const labelOffset = (model.content[1] + model.content[5]) / 2 - center
+        const caretOffset = caret.top + caret.height / 2 - center
+        assert.ok(Math.abs(labelOffset) <= 1, `Selected text offset at ${trigger.height}px: ${labelOffset}px`)
+        assert.ok(Math.abs(caretOffset) <= 1, `Caret offset at ${trigger.height}px: ${caretOffset}px`)
+    }
+})
+
 test('Oblong raises regular labels while keeping icons and code labels centered', async (t) => {
     const page = await openGuide(t)
     await page.getByRole('button', { name: 'Favorite' }).click()

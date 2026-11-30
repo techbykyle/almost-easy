@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import * as icons from '../src/icons/index.js'
-import { Button, Checkbox, Oblong } from '../src/index.js'
+import { Button, Checkbox, DropdownMenu, Oblong } from '../src/index.js'
 
 const tokens = [
     '--ae-color-surface',
@@ -84,7 +84,7 @@ function Guide() {
                 </div>
                 <label>
                     Color mode
-                    <select
+                    <DropdownMenu
                         defaultValue="system"
                         onChange={(event) => {
                             document.documentElement.dataset.aeMode = event.target.value
@@ -93,7 +93,7 @@ function Guide() {
                         <option value="system">System</option>
                         <option value="light">Light</option>
                         <option value="dark">Dark</option>
-                    </select>
+                    </DropdownMenu>
                 </label>
             </header>
             <Buttons />
@@ -113,6 +113,32 @@ function Guide() {
                 <pre>
                     <code>{'<label><Checkbox name="updates" /> Email updates</label>'}</code>
                 </pre>
+            </section>
+            <section>
+                <h2>DropdownMenu</h2>
+                <div className="ae-guide-samples">
+                    <label>
+                        Sort by
+                        <DropdownMenu name="sort" defaultValue="updated">
+                            <option value="updated">Last updated</option>
+                            <option value="created">Date created</option>
+                            <option value="name">Name</option>
+                        </DropdownMenu>
+                    </label>
+                    <label>
+                        View
+                        <DropdownMenu name="view">
+                            <option value="list">List</option>
+                            <option value="grid">Grid</option>
+                        </DropdownMenu>
+                    </label>
+                    <label>
+                        Visibility
+                        <DropdownMenu disabled>
+                            <option>Private</option>
+                        </DropdownMenu>
+                    </label>
+                </div>
             </section>
             <section>
                 <h2>Oblong</h2>

@@ -1,0 +1,10 @@
+@layer almost-easy {
+    :where(.ae-button, .ae-dropdown-menu) {
+        --ae-action-background: var(--ae-color-action);
+        --ae-action-shade: var(--ae-color-text);
+        --ae-action-hover-mix: color-mix(in oklab, var(--ae-action-background) 88%, var(--ae-action-shade));
+        --ae-action-active-mix: color-mix(in oklab, var(--ae-action-background) 76%, var(--ae-action-shade));
+        --ae-action-hover-background: var(--ae-color-action-hover, var(--ae-action-hover-mix));
+        --ae-action-active-background: var(--ae-color-action-active, var(--ae-action-active-mix));
+    }
+}

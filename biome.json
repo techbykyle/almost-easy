@@ -23,7 +23,7 @@
             "a11y": {
                 "noLabelWithoutControl": {
                     "level": "error",
-                    "options": { "inputComponents": ["Checkbox"] }
+                    "options": { "inputComponents": ["Checkbox", "DropdownMenu"] }
                 }
             }
         }

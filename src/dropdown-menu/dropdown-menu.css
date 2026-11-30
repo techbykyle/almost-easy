@@ -1,0 +1,182 @@
+@import "../icons/icon.css";
+@import "../styles/action.css";
+
+@layer almost-easy {
+    .ae-dropdown-field {
+        display: inline-grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: center;
+        min-inline-size: min(10em, 100%);
+        max-inline-size: 100%;
+        vertical-align: middle;
+    }
+
+    @supports (color: contrast-color(white)) {
+        .ae-dropdown-menu,
+        .ae-dropdown-caret {
+            --ae-dropdown-contrast: contrast-color(var(--ae-dropdown-color));
+        }
+
+        .ae-dropdown-menu {
+            --ae-dropdown-shade: contrast-color(var(--ae-dropdown-contrast));
+        }
+    }
+
+    .ae-dropdown-menu,
+    .ae-dropdown-caret {
+        grid-area: 1 / 1;
+        color: var(--ae-dropdown-text-color, var(--ae-dropdown-contrast, var(--ae-color-on-action)));
+    }
+
+    .ae-dropdown-menu {
+        --ae-action-background: var(--ae-dropdown-color, var(--ae-color-action));
+        --ae-action-shade: var(--ae-dropdown-shade, var(--ae-color-text));
+        box-sizing: border-box;
+        min-inline-size: 0;
+        min-block-size: 44px;
+        padding-block: 0.5em;
+        padding-inline: 0.8em 2.4em;
+        appearance: none;
+        border: 0;
+        background-color: var(--ae-action-background);
+        font: inherit;
+        text-overflow: ellipsis;
+        cursor: pointer;
+    }
+
+    :where(.ae-dropdown-field[data-ae-color]) > .ae-dropdown-menu {
+        --ae-action-hover-background: var(--ae-action-hover-mix);
+        --ae-action-active-background: var(--ae-action-active-mix);
+    }
+
+    .ae-dropdown-caret {
+        justify-self: end;
+        margin-inline-end: 0.8em;
+        pointer-events: none;
+    }
+
+    .ae-dropdown-menu:open + .ae-dropdown-caret {
+        rotate: 180deg;
+    }
+
+    @media (hover: hover) {
+        .ae-dropdown-menu:enabled:hover {
+            background-color: var(--ae-action-hover-background);
+        }
+    }
+
+    .ae-dropdown-menu:enabled:is(:active, :open) {
+        background-color: var(--ae-action-active-background);
+    }
+
+    .ae-dropdown-menu:focus-visible {
+        outline: 2px solid var(--ae-color-focus);
+        outline-offset: 2px;
+    }
+
+    .ae-dropdown-menu:disabled {
+        background-color: var(--ae-color-disabled-surface);
+        cursor: not-allowed;
+    }
+
+    .ae-dropdown-menu:disabled,
+    .ae-dropdown-menu:disabled + .ae-dropdown-caret {
+        color: var(--ae-color-disabled-text);
+    }
+
+    @supports (appearance: base-select) and selector(::picker(select)) {
+        .ae-dropdown-menu,
+        .ae-dropdown-menu::picker(select) {
+            appearance: base-select;
+        }
+
+        .ae-dropdown-menu {
+            align-items: safe center;
+        }
+
+        .ae-dropdown-menu::picker-icon {
+            display: none;
+        }
+
+        .ae-dropdown-menu::picker(select) {
+            inline-size: max-content;
+            max-inline-size: 100dvi;
+            max-block-size: 100dvb;
+            margin-block: 0.25em;
+            padding: 0;
+            position-area: self-block-end span-self-inline-end;
+            position-try:
+                flip-inline,
+                flip-block,
+                flip-block flip-inline,
+                --ae-dropdown-fit,
+                --ae-dropdown-fit flip-block;
+            border: 0;
+            border-radius: inherit;
+            corner-shape: inherit;
+            background-color: var(--ae-action-background);
+            color: inherit;
+            font: inherit;
+        }
+
+        @position-try --ae-dropdown-fit {
+            position-area: self-block-end;
+            max-inline-size: stretch;
+            min-block-size: min(4em, 20dvb);
+            max-block-size: stretch;
+        }
+
+        .ae-dropdown-menu :is(option, optgroup) {
+            overflow-wrap: anywhere;
+            white-space: normal;
+        }
+
+        .ae-dropdown-menu option {
+            padding: 0.5em 1em;
+        }
+
+        .ae-dropdown-menu option:checked {
+            background-color: var(--ae-action-active-background);
+            font-weight: 600;
+        }
+
+        .ae-dropdown-menu option:enabled:is(:hover, :focus-visible) {
+            background-color: var(--ae-action-hover-background);
+        }
+    }
+
+    @media (forced-colors: active) {
+        .ae-dropdown-menu {
+            outline: 1px solid FieldText;
+        }
+
+        .ae-dropdown-menu:focus-visible {
+            outline-color: Highlight;
+        }
+
+        .ae-dropdown-caret {
+            color: FieldText;
+        }
+
+        .ae-dropdown-menu:disabled,
+        .ae-dropdown-menu:disabled + .ae-dropdown-caret {
+            color: GrayText;
+        }
+
+        .ae-dropdown-menu:enabled:is(:hover, :active, :open),
+        .ae-dropdown-menu option:enabled:is(:checked, :hover, :focus-visible) {
+            background-color: Highlight;
+            color: HighlightText;
+        }
+
+        .ae-dropdown-menu:enabled:is(:hover, :active, :open) + .ae-dropdown-caret {
+            color: HighlightText;
+        }
+
+        .ae-dropdown-menu::picker(select) {
+            outline: 1px solid FieldText;
+            background-color: Field;
+            color: FieldText;
+        }
+    }
+}

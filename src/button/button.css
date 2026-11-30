@@ -1,3 +1,5 @@
+@import "../styles/action.css";
+
 @layer almost-easy {
     .ae-button {
         box-sizing: border-box;
@@ -12,7 +14,7 @@
         border: 1px solid transparent;
         border-radius: calc(var(--ae-squircle-radius) * var(--ae-squircle-radius-scale));
         corner-shape: var(--ae-squircle-shape);
-        background-color: var(--ae-color-action);
+        background-color: var(--ae-action-background);
         color: var(--ae-color-on-action);
         font: inherit;
         font-weight: 600;
@@ -24,12 +26,12 @@
 
     @media (hover: hover) {
         .ae-button:enabled:hover {
-            background-color: var(--ae-color-action-hover, color-mix(in oklab, var(--ae-color-action) 88%, var(--ae-color-text)));
+            background-color: var(--ae-action-hover-background);
         }
     }
 
     .ae-button:enabled:active {
-        background-color: var(--ae-color-action-active, color-mix(in oklab, var(--ae-color-action) 76%, var(--ae-color-text)));
+        background-color: var(--ae-action-active-background);
     }
 
     .ae-button:focus-visible {

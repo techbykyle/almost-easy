@@ -45,8 +45,15 @@ body {
     gap: 0.5em;
 }
 
-.ae-guide select {
-    font: inherit;
+.ae-guide label:has(> .ae-dropdown-field) {
+    flex-wrap: wrap;
+    min-inline-size: 0;
+}
+
+.ae-guide .ae-dropdown-field {
+    inline-size: 10em;
+    --ae-color-action: var(--ae-guide-surface-secondary);
+    --ae-color-on-action: var(--ae-color-text);
 }
 
 .ae-guide section {
