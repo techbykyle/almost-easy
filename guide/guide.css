@@ -110,28 +110,3 @@ body {
     border-radius: 0.375rem;
     background: var(--ae-guide-swatch);
 }
-
-.ae-guide-palette [data-token="--ae-color-surface"] {
-    --ae-guide-swatch: var(--ae-color-surface);
-}
-.ae-guide-palette [data-token="--ae-guide-surface-secondary"] {
-    --ae-guide-swatch: var(--ae-guide-surface-secondary);
-}
-.ae-guide-palette [data-token="--ae-color-text"] {
-    --ae-guide-swatch: var(--ae-color-text);
-}
-.ae-guide-palette [data-token="--ae-color-action"] {
-    --ae-guide-swatch: var(--ae-color-action);
-}
-.ae-guide-palette [data-token="--ae-color-on-action"] {
-    --ae-guide-swatch: var(--ae-color-on-action);
-}
-.ae-guide-palette [data-token="--ae-color-disabled-surface"] {
-    --ae-guide-swatch: var(--ae-color-disabled-surface);
-}
-.ae-guide-palette [data-token="--ae-color-disabled-text"] {
-    --ae-guide-swatch: var(--ae-color-disabled-text);
-}
-.ae-guide-palette [data-token="--ae-color-focus"] {
-    --ae-guide-swatch: var(--ae-color-focus);
-}

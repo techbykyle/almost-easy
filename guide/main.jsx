@@ -9,6 +9,11 @@ const tokens = [
     '--ae-color-text',
     '--ae-color-action',
     '--ae-color-on-action',
+    '--ae-color-accent',
+    '--ae-color-accent-secondary',
+    '--ae-color-error',
+    '--ae-color-warning',
+    '--ae-color-success',
     '--ae-color-disabled-surface',
     '--ae-color-disabled-text',
     '--ae-color-focus'
@@ -107,7 +112,7 @@ function Guide() {
                 <h2>Colors</h2>
                 <ul className="ae-guide-palette">
                     {tokens.map((token) => (
-                        <li key={token} data-token={token}>
+                        <li key={token} style={{ '--ae-guide-swatch': `var(${token})` }}>
                             <code>{token}</code>
                         </li>
                     ))}

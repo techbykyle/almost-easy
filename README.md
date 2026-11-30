@@ -81,13 +81,16 @@ body {
 
 All library rules live in `@layer almost-easy`, so ordinary unlayered rules in the site’s stylesheet can override `.ae-button` and `.ae-icon` directly. A preference picker can change attributes on the document element. Rendering the library requires no React provider.
 
-| Custom property                                           | Used for                                                                                    |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `--ae-color-surface`, `--ae-color-text`                   | Page surface and foreground available to the site                                           |
-| `--ae-color-action`, `--ae-color-on-action`               | Enabled Button background and foreground                                                    |
-| `--ae-color-action-hover`, `--ae-color-action-active`     | Optional Button state overrides. Defaults are derived from the local action and text colors |
-| `--ae-color-disabled-surface`, `--ae-color-disabled-text` | Disabled Button background and foreground                                                   |
-| `--ae-color-focus`                                        | Keyboard focus outline                                                                      |
+| Custom property                                                | Used for                                                                                    |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `--ae-color-surface`, `--ae-color-text`                        | Page surface and foreground available to the site                                           |
+| `--ae-color-action`, `--ae-color-on-action`                    | Enabled Button background and foreground                                                    |
+| `--ae-color-action-hover`, `--ae-color-action-active`          | Optional Button state overrides. Defaults are derived from the local action and text colors |
+| `--ae-color-accent`                                            | Primary theme accent (teal)                                                                 |
+| `--ae-color-accent-secondary`                                  | Secondary theme accent (violet)                                                             |
+| `--ae-color-error`, `--ae-color-warning`, `--ae-color-success` | Theme colors for error, warning, and success states                                         |
+| `--ae-color-disabled-surface`, `--ae-color-disabled-text`      | Disabled Button background and foreground                                                   |
+| `--ae-color-focus`                                             | Keyboard focus outline                                                                      |
 
 ## Local style guide
 

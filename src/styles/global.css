@@ -22,6 +22,11 @@
             --ae-color-text: light-dark(oklch(0.21 0.025 255), oklch(0.914 0.013 256));
             --ae-color-action: light-dark(oklch(0.49 0.19 259), oklch(0.474 0.2 262));
             --ae-color-on-action: light-dark(oklch(1 0 0), oklch(0.886 0.048 259));
+            --ae-color-accent: light-dark(oklch(0.72881 0.12205 179.87), oklch(0.79349 0.13852 183.02));
+            --ae-color-accent-secondary: light-dark(oklch(0.60562 0.21891 292.73), oklch(63.371% 0.14861 293.075));
+            --ae-color-error: light-dark(oklch(0.60461 0.22681 11.44), oklch(0.64697 0.24302 14.82));
+            --ae-color-warning: light-dark(oklch(0.63392 0.21646 36.13), oklch(0.68949 0.20548 38.97));
+            --ae-color-success: light-dark(oklch(0.61572 0.18365 138.73), oklch(0.6767 0.20592 138.98));
             --ae-color-disabled-surface: light-dark(oklch(0.864 0.019 258), oklch(0.29 0.022 258));
             --ae-color-disabled-text: light-dark(oklch(0.45 0.025 258), oklch(0.706 0.023 259));
             --ae-color-focus: light-dark(oklch(0.49 0.19 259), oklch(0.75 0.13 258));
