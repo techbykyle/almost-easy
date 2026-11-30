@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import * as icons from '../src/icons/index.js'
-import { Button } from '../src/index.js'
+import { Button, Checkbox } from '../src/index.js'
 
 const tokens = [
     '--ae-color-surface',
@@ -87,6 +87,23 @@ function Guide() {
                 </label>
             </header>
             <Buttons />
+            <section>
+                <h2>Checkbox</h2>
+                <div className="ae-guide-samples">
+                    <label>
+                        <Checkbox name="updates" /> Email updates
+                    </label>
+                    <label>
+                        <Checkbox defaultChecked /> Product news
+                    </label>
+                    <label>
+                        <Checkbox disabled /> Disabled
+                    </label>
+                </div>
+                <pre>
+                    <code>{'<label><Checkbox name="updates" /> Email updates</label>'}</code>
+                </pre>
+            </section>
             <section>
                 <h2>Icons</h2>
                 <ul className="ae-guide-icons">

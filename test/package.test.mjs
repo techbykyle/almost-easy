@@ -30,7 +30,7 @@ test('published package in a production React site', async (t) => {
     npm(['install', '--prefer-offline', '--no-audit', '--no-fund', '--ignore-scripts', join(site, tarball), ...peers], site)
 
     const config = { root: site, configFile: false, logLevel: 'warn' }
-    await t.test('a text-only Button import excludes icon code', async () => {
+    await t.test('a text-only Button import excludes Checkbox and icons', async () => {
         const entry = join(site, 'text-only.js')
         await writeFile(entry, "export { Button } from '@techbykyle/almost-easy'")
         const result = await build({
@@ -46,6 +46,7 @@ test('published package in a production React site', async (t) => {
             .map((chunk) => chunk.code)
             .join('\n')
         assert.ok(code.includes('ae-button'))
+        assert.ok(!code.includes('ae-checkbox'))
         assert.ok(!code.includes('ae-icon'))
     })
 
@@ -58,7 +59,7 @@ test('published package in a production React site', async (t) => {
     const markup = fromSite('react-dom/server').renderToString(fromSite('react').createElement(Example))
     const pages = {
         index: ['styles'],
-        granular: ['global', 'button', 'icon']
+        granular: ['global', 'button', 'checkbox', 'icon']
     }
     for (const [page, stylesheets] of Object.entries(pages)) {
         const imports = stylesheets.map((name) => `@import "@techbykyle/almost-easy/${name}.css";`).join('\n')
@@ -114,9 +115,42 @@ test('published package in a production React site', async (t) => {
                 await page.close()
             }
         })
+
+        await t.test(`${name} CSS includes Checkbox styles and the static Checkbox supports native forms`, async (t) => {
+            const page = await browser.newPage({ javaScriptEnabled: false, reducedMotion: 'reduce' })
+            t.after(() => page.close())
+            await page.goto(new URL(`${name}.html`, origin).href)
+            const form = page.getByRole('form', { name: 'Preferences' })
+            const terms = form.getByRole('checkbox', { name: 'Accept terms' })
+            const formValues = () => form.evaluate((node) => Array.from(new FormData(node)))
+            const fillOpacity = () => terms.evaluate((node) => getComputedStyle(node, '::before').opacity)
+            assert.equal(await terms.getAttribute('type'), 'checkbox')
+            assert.equal(await terms.getAttribute('class'), 'ae-checkbox terms-option')
+            assert.equal(await terms.isChecked(), true)
+            assert.equal(await fillOpacity(), '1')
+            assert.notEqual(await terms.evaluate((node) => getComputedStyle(node, '::before').boxShadow), 'none')
+            assert.equal(await form.getByRole('checkbox', { name: 'Subscribe to updates' }).isChecked(), true)
+            assert.equal(await form.getByRole('checkbox', { name: 'Unavailable option' }).isDisabled(), true)
+            assert.deepEqual(await formValues(), [
+                ['terms', 'accepted'],
+                ['subscription', 'weekly']
+            ])
+
+            for (const label of await form.locator('label').all()) {
+                await label.hover()
+                assert.equal(await label.evaluate((node) => getComputedStyle(node).cursor === getComputedStyle(node.control).cursor), true)
+            }
+
+            await form.getByText('Accept terms', { exact: true }).click()
+            assert.equal(await terms.isChecked(), false)
+            assert.equal(await fillOpacity(), '0')
+            assert.deepEqual(await formValues(), [['subscription', 'weekly']])
+            await form.getByRole('button', { name: 'Reset preferences' }).click()
+            assert.equal(await terms.isChecked(), true)
+        })
     }
 
-    await t.test('the static Button hydrates and handles a native keyboard activation', async () => {
+    await t.test('the static Button and Checkbox hydrate and handle native activation', async () => {
         const page = await browser.newPage()
         try {
             const errors = []
@@ -135,6 +169,17 @@ test('published package in a production React site', async (t) => {
             )
             await page.keyboard.press('Enter')
             await page.getByRole('button', { name: 'Copied' }).waitFor()
+
+            const form = page.getByRole('form', { name: 'Preferences' })
+            const subscription = form.getByRole('checkbox', { name: 'Subscribe to updates' })
+            await subscription.press('Space')
+            await form.getByText('Unsubscribed', { exact: true }).waitFor()
+            assert.equal(await subscription.isChecked(), false)
+            assert.equal(await form.evaluate((node) => node.checkValidity()), false)
+            await form.getByText('Subscribe to updates', { exact: true }).click()
+            await form.getByText('Subscribed', { exact: true }).waitFor()
+            assert.equal(await subscription.isChecked(), true)
+            assert.equal(await form.evaluate((node) => node.checkValidity()), true)
             assert.deepEqual(errors, [])
         } finally {
             await page.close()

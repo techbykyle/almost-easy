@@ -18,7 +18,7 @@ A site can also load just the styles needed for a Button with an icon.
 @import "@techbykyle/almost-easy/icon.css";
 ```
 
-`global.css` defines the palette and mode rules. `button.css` uses those tokens. `icon.css` works independently and styles the entire icon set. The aggregate `styles.css` includes all three. For prerendering or server rendering, link the consumer’s built stylesheet from the document head so it applies on the first paint.
+`global.css` defines the palette and mode rules. For Checkbox alone, import `global.css` and `checkbox.css`. The icon stylesheet works independently. The aggregate `styles.css` includes all component and icon styles. For prerendering or server rendering, link the consumer’s built stylesheet from the document head so it applies on the first paint.
 
 ```jsx
 import { Button } from '@techbykyle/almost-easy'
@@ -44,6 +44,22 @@ Button uses the shared corner properties directly in `button.css`. Use the same 
     corner-shape: var(--ae-squircle-shape);
 }
 ```
+
+**Checkbox** renders a native `<input type="checkbox">`. Wrap it in a label or pair its `id` with a label’s `htmlFor`. Use `defaultChecked` for an initial selection or `checked` and `onChange` to control it. Standard input props, including `name`, `value`, `required`, `disabled`, and `ref`, reach the input.
+
+```jsx
+import { Checkbox } from '@techbykyle/almost-easy'
+
+export function EmailPreference() {
+    return (
+        <label>
+            <Checkbox name="updates" value="email" defaultChecked /> Email updates
+        </label>
+    )
+}
+```
+
+The checkbox uses the theme’s `--ae-color-accent` for its ring, fill, and glow. Set `color` on `.ae-checkbox` to change the checkmark. The fill and checkmark spin into place, or appear immediately when reduced motion is enabled. [Coding2GO’s checkbox animation](https://www.youtube.com/shorts/ohIBMJneOeE)
 
 **Icons** are named exports from `@techbykyle/almost-easy/icons`. The set includes `AndroidIcon`, `ArrowIcon`, `CaretDownIcon`, `ChannelIcon`, `CheckIcon`, `ChevronIcon`, `CommentBubbleIcon`, `CopyIcon`, `DesktopIcon`, `FolderIcon`, `IOSIcon`, `MoonIcon`, `SearchIcon`, `ServerIcon`, `SunIcon`, `WebIcon`, and `XIcon`. The phone icons share a frame, with a pill-shaped cutout on iOS and a circular cutout on Android. `WebIcon` depicts a Mac-style window with three title-bar controls.
 
@@ -81,14 +97,14 @@ body {
 }
 ```
 
-All library rules live in `@layer almost-easy`, so ordinary unlayered rules in the site’s stylesheet can override `.ae-button` and `.ae-icon` directly. A preference picker can change attributes on the document element. Rendering the library requires no React provider.
+All library rules live in `@layer almost-easy`, so ordinary unlayered rules in the site’s stylesheet can override `.ae-button`, `.ae-checkbox`, and `.ae-icon` directly. A preference picker can change attributes on the document element. Rendering the library requires no React provider.
 
 | Custom property                                                | Used for                                                                                    |
 | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | `--ae-color-surface`, `--ae-color-text`                        | Page surface and foreground available to the site                                           |
 | `--ae-color-action`, `--ae-color-on-action`                    | Enabled Button background and foreground                                                    |
 | `--ae-color-action-hover`, `--ae-color-action-active`          | Optional Button state overrides. Defaults are derived from the local action and text colors |
-| `--ae-color-accent`                                            | Primary theme accent (teal)                                                                 |
+| `--ae-color-accent`                                            | Primary theme accent (teal), used by Checkbox                                               |
 | `--ae-color-accent-secondary`                                  | Secondary theme accent (violet)                                                             |
 | `--ae-color-error`, `--ae-color-warning`, `--ae-color-success` | Theme colors for error, warning, and success states                                         |
 | `--ae-color-disabled-surface`, `--ae-color-disabled-text`      | Disabled Button background and foreground                                                   |
@@ -96,7 +112,7 @@ All library rules live in `@layer almost-easy`, so ordinary unlayered rules in t
 
 ## Local style guide
 
-Run `npm ci` and `npm run dev`, then open the local URL printed by Vite. The guide imports the library source directly. Edit `src/button/button.css` for the Button defaults, `src/styles/global.css` for the palette, or `src/button/Button.jsx` for the component. Use the color mode selector to check the result in light and dark modes.
+Run `npm ci` and `npm run dev`, then open the local URL printed by Vite. The guide imports the library source directly. Each component keeps its JSX and stylesheet together in its own directory under `src/`. Edit `src/styles/global.css` for the palette. Use the color mode selector to check the result in light and dark modes.
 
 `npm run build:guide` produces a standalone site in `guide/dist/` for static hosting. The npm package includes only the library.
 

@@ -1,10 +1,12 @@
-import { Button } from '@techbykyle/almost-easy'
+import { Button, Checkbox } from '@techbykyle/almost-easy'
 import { CheckIcon, CopyIcon } from '@techbykyle/almost-easy/icons'
 import { useRef, useState } from 'react'
 
 export function Example() {
     const [copied, setCopied] = useState(false)
+    const [subscribed, setSubscribed] = useState(true)
     const copyButton = useRef(null)
+    const subscription = useRef(null)
 
     return (
         <main>
@@ -27,6 +29,30 @@ export function Example() {
                 Submit
             </Button>
             <CopyIcon aria-label="Copy symbol" />
+            <form aria-label="Preferences">
+                <label>
+                    <Checkbox className="terms-option" name="terms" value="accepted" defaultChecked />
+                    Accept terms
+                </label>
+                <Checkbox
+                    id="subscription"
+                    name="subscription"
+                    value="weekly"
+                    checked={subscribed}
+                    required
+                    ref={subscription}
+                    onChange={(event) => {
+                        if (event.currentTarget === subscription.current) setSubscribed(event.currentTarget.checked)
+                    }}
+                />
+                <label htmlFor="subscription">Subscribe to updates</label>
+                <output>{subscribed ? 'Subscribed' : 'Unsubscribed'}</output>
+                <label>
+                    <Checkbox name="unavailable" defaultChecked disabled />
+                    Unavailable option
+                </label>
+                <button type="reset">Reset preferences</button>
+            </form>
         </main>
     )
 }
