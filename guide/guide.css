@@ -90,6 +90,10 @@ body {
     background: var(--ae-guide-surface-secondary);
 }
 
+.ae-guide-rotate-from-down {
+    transform: rotate(-90deg);
+}
+
 .ae-guide-icons [data-direction="down"] .ae-icon {
     rotate: 90deg;
 }

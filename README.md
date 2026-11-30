@@ -45,11 +45,13 @@ Button uses the shared corner properties directly in `button.css`. Use the same 
 }
 ```
 
-**Icons** are named exports from `@techbykyle/almost-easy/icons`. The set includes `AndroidIcon`, `ArrowIcon`, `ChannelIcon`, `CheckIcon`, `ChevronIcon`, `CommentBubbleIcon`, `CopyIcon`, `DesktopIcon`, `FolderIcon`, `IOSIcon`, `MoonIcon`, `SearchIcon`, `ServerIcon`, `SunIcon`, and `WebIcon`. The phone icons share a frame, with a pill-shaped cutout on iOS and a circular cutout on Android. `WebIcon` depicts a Mac-style window with three title-bar controls.
+**Icons** are named exports from `@techbykyle/almost-easy/icons`. The set includes `AndroidIcon`, `ArrowIcon`, `CaretDownIcon`, `ChannelIcon`, `CheckIcon`, `ChevronIcon`, `CommentBubbleIcon`, `CopyIcon`, `DesktopIcon`, `FolderIcon`, `IOSIcon`, `MoonIcon`, `SearchIcon`, `ServerIcon`, `SunIcon`, `WebIcon`, and `XIcon`. The phone icons share a frame, with a pill-shaped cutout on iOS and a circular cutout on Android. `WebIcon` depicts a Mac-style window with three title-bar controls.
 
-Icons render inline SVG on a 24×24 grid, default to one em, draw with `currentColor`, and are decorative by default. Give an icon-only Button an accessible name, for example `<Button aria-label="Copy code"><CopyIcon /></Button>`. Give a meaningful standalone icon an `aria-label` or `aria-labelledby` to expose it as an image.
+Icons render inline SVG on a 24×24 grid, default to one em, draw with `currentColor`, and are decorative by default. Give an icon-only Button an accessible name, for example `<Button aria-label="Close dialog" onClick={onClose}><XIcon /></Button>`. Give a meaningful standalone icon an `aria-label` or `aria-labelledby` to expose it as an image.
 
 `ArrowIcon` and `ChevronIcon` point right by default. Pass a class such as `<ChevronIcon className="point-down" />` and set `.point-down { rotate: 90deg; }` in your stylesheet. Use `180deg` for left or `-90deg` for up.
+
+`CaretDownIcon` is a solid downward triangle for dropdown triggers. Place it after the button label and rotate it `180deg` to point up when expanded.
 
 ## Color modes and themes
 

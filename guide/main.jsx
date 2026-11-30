@@ -19,7 +19,7 @@ const tokens = [
     '--ae-color-focus'
 ]
 const buttonExample = '<Button onClick={handleClick}>Click me</Button>'
-const { ArrowIcon, CheckIcon, ChevronIcon, CopyIcon } = icons
+const { ArrowIcon, CaretDownIcon, CheckIcon, ChevronIcon, CopyIcon } = icons
 
 function Buttons() {
     const [clicks, setClicks] = useState(0)
@@ -103,6 +103,7 @@ function Guide() {
                         <li key={direction} data-direction={direction.toLowerCase()}>
                             <ChevronIcon />
                             <ArrowIcon />
+                            <CaretDownIcon className="ae-guide-rotate-from-down" />
                             {direction}
                         </li>
                     ))}

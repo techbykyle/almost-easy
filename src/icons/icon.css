@@ -12,7 +12,8 @@
         vertical-align: -0.125em;
     }
 
-    .ae-icon-cutout {
+    .ae-icon-cutout,
+    .ae-icon-solid {
         fill: currentColor;
         stroke: none;
     }
