@@ -77,17 +77,10 @@ body {
     gap: 1rem;
 }
 
-.ae-guide-icons li,
 .ae-guide-palette li {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-}
-
-.ae-guide-icons li {
-    padding: 0.625rem 0.875rem;
-    border-radius: 999px;
-    background: var(--ae-guide-surface-secondary);
 }
 
 .ae-guide-rotate-from-down {

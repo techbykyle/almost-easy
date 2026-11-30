@@ -29,6 +29,7 @@
         "./global.css": "./src/styles/global.css",
         "./button.css": "./src/button/button.css",
         "./checkbox.css": "./src/checkbox/checkbox.css",
+        "./oblong.css": "./src/oblong/oblong.css",
         "./icon.css": "./src/icons/icon.css",
         "./styles.css": "./src/styles/styles.css",
         "./package.json": "./package.json"

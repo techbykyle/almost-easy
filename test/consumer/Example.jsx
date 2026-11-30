@@ -1,5 +1,5 @@
-import { Button, Checkbox } from '@techbykyle/almost-easy'
-import { CheckIcon, CopyIcon } from '@techbykyle/almost-easy/icons'
+import { Button, Checkbox, Oblong } from '@techbykyle/almost-easy'
+import { ArrowIcon, CheckIcon, CopyIcon } from '@techbykyle/almost-easy/icons'
 import { useRef, useState } from 'react'
 
 export function Example() {
@@ -21,6 +21,9 @@ export function Example() {
                 <div data-ae-mode="dark">
                     <Button>Dark preview</Button>
                 </div>
+                <Oblong className="deployment-route">
+                    Staging <ArrowIcon aria-label="to" /> Production
+                </Oblong>
             </section>
             <div data-ae-mode="light">
                 <Button>Light preview</Button>
@@ -51,6 +54,9 @@ export function Example() {
                     <Checkbox name="unavailable" defaultChecked disabled />
                     Unavailable option
                 </label>
+                <Oblong disabled={subscribed} onClick={() => setSubscribed(true)}>
+                    Subscribe
+                </Oblong>
                 <button type="reset">Reset preferences</button>
             </form>
         </main>

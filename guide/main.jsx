@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import * as icons from '../src/icons/index.js'
-import { Button, Checkbox } from '../src/index.js'
+import { Button, Checkbox, Oblong } from '../src/index.js'
 
 const tokens = [
     '--ae-color-surface',
@@ -19,7 +19,7 @@ const tokens = [
     '--ae-color-focus'
 ]
 const buttonExample = '<Button onClick={handleClick}>Click me</Button>'
-const { ArrowIcon, CaretDownIcon, CheckIcon, ChevronIcon, CopyIcon } = icons
+const { ArrowIcon, CaretDownIcon, CheckIcon, ChevronIcon, CopyIcon, FolderIcon } = icons
 
 function Buttons() {
     const [clicks, setClicks] = useState(0)
@@ -64,6 +64,16 @@ function Buttons() {
     )
 }
 
+function FavoriteOblong() {
+    const [favorite, setFavorite] = useState(false)
+
+    return (
+        <Oblong aria-pressed={favorite} onClick={() => setFavorite((value) => !value)}>
+            {favorite && <CheckIcon />} Favorite
+        </Oblong>
+    )
+}
+
 function Guide() {
     return (
         <main className="ae-guide">
@@ -105,12 +115,42 @@ function Guide() {
                 </pre>
             </section>
             <section>
+                <h2>Oblong</h2>
+                <div className="ae-guide-samples">
+                    <Oblong>Draft</Oblong>
+                    <Oblong>
+                        <FolderIcon /> Design files
+                    </Oblong>
+                    <Oblong>
+                        Staging <ArrowIcon aria-label="to" /> Production
+                    </Oblong>
+                    <Oblong>
+                        Verified <CheckIcon />
+                    </Oblong>
+                </div>
+                <h3>Sizes</h3>
+                <div className="ae-guide-samples">
+                    {['small', 'medium', 'large'].map((size) => (
+                        <Oblong key={size} size={size}>
+                            <CheckIcon /> {size}
+                        </Oblong>
+                    ))}
+                </div>
+                <pre>
+                    <code>{'<Oblong size="large">Verified <CheckIcon /></Oblong>'}</code>
+                </pre>
+                <h3>Clickable</h3>
+                <FavoriteOblong />
+            </section>
+            <section>
                 <h2>Icons</h2>
                 <ul className="ae-guide-icons">
                     {Object.entries(icons).map(([name, Icon]) => (
                         <li key={name}>
-                            <Icon />
-                            <code>{name}</code>
+                            <Oblong size="large">
+                                <Icon />
+                                <code>{name}</code>
+                            </Oblong>
                         </li>
                     ))}
                 </ul>
@@ -118,10 +158,12 @@ function Guide() {
                 <ul className="ae-guide-icons">
                     {['Right', 'Down', 'Left', 'Up'].map((direction) => (
                         <li key={direction} data-direction={direction.toLowerCase()}>
-                            <ChevronIcon />
-                            <ArrowIcon />
-                            <CaretDownIcon className="ae-guide-rotate-from-down" />
-                            {direction}
+                            <Oblong size="large">
+                                <ChevronIcon />
+                                <ArrowIcon />
+                                <CaretDownIcon className="ae-guide-rotate-from-down" />
+                                {direction}
+                            </Oblong>
                         </li>
                     ))}
                 </ul>

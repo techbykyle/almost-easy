@@ -1,0 +1,75 @@
+@layer almost-easy {
+    .ae-oblong {
+        --ae-oblong-label-lift: 0.0625em;
+        box-sizing: border-box;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375em;
+        max-inline-size: 100%;
+        min-block-size: 2em;
+        padding-block: calc(0.25em - var(--ae-oblong-label-lift)) calc(0.25em + var(--ae-oblong-label-lift));
+        padding-inline: 0.75em;
+        border: 1px solid transparent;
+        background-color: color-mix(in oklab, var(--ae-color-surface) 88%, currentColor);
+        color: var(--ae-color-text);
+        font: inherit;
+        font-size: 0.875em;
+        line-height: normal;
+        vertical-align: middle;
+        overflow-wrap: anywhere;
+    }
+
+    .ae-oblong > :where(svg, img, code) {
+        margin-block: var(--ae-oblong-label-lift) calc(-1 * var(--ae-oblong-label-lift));
+    }
+
+    .ae-oblong[data-ae-size="small"] {
+        font-size: 0.75em;
+    }
+
+    .ae-oblong[data-ae-size="large"] {
+        font-size: 1em;
+    }
+
+    button.ae-oblong {
+        appearance: none;
+        cursor: pointer;
+    }
+
+    @media (hover: hover) {
+        .ae-oblong:enabled:hover {
+            background-color: color-mix(in oklab, var(--ae-color-surface) 74%, currentColor);
+        }
+    }
+
+    .ae-oblong:enabled:active {
+        background-color: color-mix(in oklab, var(--ae-color-surface) 66%, currentColor);
+    }
+
+    button.ae-oblong:focus-visible {
+        outline: 2px solid var(--ae-color-focus);
+        outline-offset: 2px;
+    }
+
+    .ae-oblong:disabled {
+        background-color: var(--ae-color-disabled-surface);
+        color: var(--ae-color-disabled-text);
+        cursor: not-allowed;
+    }
+
+    @media (forced-colors: active) {
+        .ae-oblong {
+            border-color: CanvasText;
+        }
+
+        .ae-oblong:enabled:is(:hover, :active) {
+            background-color: Highlight;
+            color: HighlightText;
+        }
+
+        .ae-oblong:disabled {
+            border-color: GrayText;
+            color: GrayText;
+        }
+    }
+}

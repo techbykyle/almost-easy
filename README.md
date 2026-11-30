@@ -61,6 +61,23 @@ export function EmailPreference() {
 
 The checkbox uses the theme’s `--ae-color-accent` for its ring, fill, and glow. Set `color` on `.ae-checkbox` to change the checkmark. The fill and checkmark spin into place, or appear immediately when reduced motion is enabled. [Coding2GO’s checkbox animation](https://www.youtube.com/shorts/ohIBMJneOeE)
 
+**Oblong** renders a compact horizontal label as a `<span>` with the shared `.ae-squircle` corners. Pass text and icons as children in the order they should appear. The `size` prop accepts `small`, `medium` (default), or `large`. Text, library icons, and spacing scale together. For granular styles, import `global.css` and `oblong.css`, plus `icon.css` when using library icons.
+
+Pass an `onClick` handler to make the Oblong a native button with hover feedback and a keyboard focus ring. It defaults to `type="button"` and accepts standard button props such as `disabled` and `aria-pressed`.
+
+```jsx
+import { Oblong } from '@techbykyle/almost-easy'
+import { ArrowIcon } from '@techbykyle/almost-easy/icons'
+
+export function DeploymentRoute({ onOpen }) {
+    return (
+        <Oblong onClick={onOpen}>
+            Staging <ArrowIcon aria-label="to" /> Production
+        </Oblong>
+    )
+}
+```
+
 **Icons** are named exports from `@techbykyle/almost-easy/icons`. The set includes `AndroidIcon`, `ArrowIcon`, `CaretDownIcon`, `ChannelIcon`, `CheckIcon`, `ChevronIcon`, `CommentBubbleIcon`, `CopyIcon`, `DesktopIcon`, `FolderIcon`, `IOSIcon`, `MoonIcon`, `SearchIcon`, `ServerIcon`, `SunIcon`, `WebIcon`, and `XIcon`. The phone icons share a frame, with a pill-shaped cutout on iOS and a circular cutout on Android. `WebIcon` depicts a Mac-style window with three title-bar controls.
 
 Icons render inline SVG on a 24×24 grid, default to one em, draw with `currentColor`, and are decorative by default. Give an icon-only Button an accessible name, for example `<Button aria-label="Close dialog" onClick={onClose}><XIcon /></Button>`. Give a meaningful standalone icon an `aria-label` or `aria-labelledby` to expose it as an image.
@@ -97,7 +114,7 @@ body {
 }
 ```
 
-All library rules live in `@layer almost-easy`, so ordinary unlayered rules in the site’s stylesheet can override `.ae-button`, `.ae-checkbox`, and `.ae-icon` directly. A preference picker can change attributes on the document element. Rendering the library requires no React provider.
+All library rules live in `@layer almost-easy`, so ordinary unlayered rules in the site’s stylesheet can override `.ae-button`, `.ae-checkbox`, `.ae-oblong`, and `.ae-icon` directly. A preference picker can change attributes on the document element. Rendering the library requires no React provider.
 
 | Custom property                                                | Used for                                                                                    |
 | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
