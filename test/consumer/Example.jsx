@@ -16,7 +16,7 @@ export function Example() {
                 {copied ? 'Copied' : 'Copy code'}
             </Button>
             <section data-ae-theme="forest">
-                <Button aria-label="Copy snippet">
+                <Button aria-label="Copy snippet" size="small">
                     <CopyIcon />
                 </Button>
                 <div data-ae-mode="dark">
@@ -36,7 +36,7 @@ export function Example() {
             <div data-ae-mode="light">
                 <Button>Light preview</Button>
             </div>
-            <Button disabled type="submit">
+            <Button disabled size="large" type="submit">
                 Submit
             </Button>
             <CopyIcon aria-label="Copy symbol" />

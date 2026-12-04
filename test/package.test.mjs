@@ -103,13 +103,28 @@ test('published package in a production React site', async (t) => {
                 const icon = button.locator('svg')
                 const light = await background(button)
                 assert.equal(await button.getAttribute('class'), 'ae-button copy-action')
+                const small = page.getByRole('button', { name: 'Copy snippet' })
+                const large = page.getByRole('button', { name: 'Submit' })
+                for (const [control, size, minimum] of [
+                    [small, 'small', '36px'],
+                    [button, 'medium', '44px'],
+                    [large, 'large', '56px']
+                ]) {
+                    assert.equal(await control.getAttribute('data-ae-size'), size)
+                    assert.equal(await control.getAttribute('size'), null)
+                    assert.equal(await style(control, 'minInlineSize'), minimum)
+                    assert.equal(await style(control, 'minBlockSize'), minimum)
+                }
+                assert.ok(parseFloat(await style(small, 'fontSize')) < parseFloat(await style(button, 'fontSize')))
+                assert.equal(await style(large, 'fontSize'), await style(button, 'fontSize'))
+                assert.ok(parseFloat(await style(large, 'paddingInlineStart')) > parseFloat(await style(button, 'paddingInlineStart')))
                 assert.equal(await button.evaluate((node) => getComputedStyle(node).display), 'inline-flex')
                 assert.equal(await button.evaluate((node) => getComputedStyle(node).borderRadius), '3px')
                 assert.equal(await icon.getAttribute('aria-hidden'), 'true')
                 assert.equal(await icon.evaluate((node) => getComputedStyle(node).width === getComputedStyle(node).fontSize), true)
                 assert.equal(await icon.evaluate((node) => getComputedStyle(node).stroke === getComputedStyle(node).color), true)
                 assert.equal(await page.getByRole('img', { name: 'Copy symbol' }).count(), 1)
-                assert.equal(await page.getByRole('button', { name: 'Submit' }).isDisabled(), true)
+                assert.equal(await large.isDisabled(), true)
                 const previewButton = page.getByRole('button', { name: 'Dark preview' })
                 const route = page.locator('span.deployment-route')
                 assert.equal(await route.evaluate((node) => getComputedStyle(node).display), 'inline-flex')
@@ -121,11 +136,11 @@ test('published package in a production React site', async (t) => {
                 )
                 assert.equal(await previewButton.evaluate((node) => getComputedStyle(node).borderTopLeftRadius), '12px')
                 assert.equal(await background(previewButton), 'rgb(156, 228, 191)')
-                assert.equal(await background(page.getByRole('button', { name: 'Copy snippet' })), 'rgb(20, 102, 74)')
+                assert.equal(await background(small), 'rgb(20, 102, 74)')
                 await page.emulateMedia({ colorScheme: 'dark' })
                 assert.notEqual(await background(button), light)
                 assert.equal(await background(page.getByRole('button', { name: 'Light preview' })), light)
-                assert.equal(await background(page.getByRole('button', { name: 'Copy snippet' })), 'rgb(156, 228, 191)')
+                assert.equal(await background(small), 'rgb(156, 228, 191)')
             } finally {
                 await page.close()
             }
