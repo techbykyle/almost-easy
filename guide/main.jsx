@@ -19,6 +19,7 @@ const tokens = [
     '--ae-color-focus'
 ]
 const buttonExample = '<Button onClick={handleClick}>Click me</Button>'
+const sizes = ['small', 'medium', 'large']
 const { ArrowIcon, CaretDownIcon, CheckIcon, ChevronIcon, CopyIcon, FolderIcon } = icons
 
 function Buttons() {
@@ -60,6 +61,14 @@ function Buttons() {
             <pre>
                 <code>{buttonExample}</code>
             </pre>
+            <h3>Sizes</h3>
+            <div className="ae-guide-samples">
+                {sizes.map((size) => (
+                    <Button key={size} size={size}>
+                        {size} button
+                    </Button>
+                ))}
+            </div>
         </section>
     )
 }
@@ -156,7 +165,7 @@ function Guide() {
                 </div>
                 <h3>Sizes</h3>
                 <div className="ae-guide-samples">
-                    {['small', 'medium', 'large'].map((size) => (
+                    {sizes.map((size) => (
                         <Oblong key={size} size={size}>
                             <CheckIcon /> {size}
                         </Oblong>

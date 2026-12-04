@@ -36,6 +36,10 @@ export function CopyButton({ onCopy }) {
 
 **Button** renders a native button and accepts its standard props, including `ref`, `disabled`, `className`, and event handlers. Its default `type` is `button`. Pass `type="submit"` to submit a form. Place an icon before or after the text using children.
 
+Use `<Button size="small">` for compact controls, `medium` (the default) for everyday actions, and `large` for prominent actions. The minimum height and width are `2.25rem`, `44px`, and `3.5rem` respectively. Small buttons use smaller text and padding. Large buttons keep the inherited font size and add horizontal padding. Labels can wrap and the button grows to fit its content.
+
+Links can use the same sizing, for example `<a className="ae-button" data-ae-size="large" href="/download">Download</a>`. Set `--ae-button-min-size` on a control to adjust its minimum dimensions at a site-specific breakpoint.
+
 Button uses the shared corner properties directly in `button.css`. Use the same declarations in another component’s stylesheet, or apply the `.ae-squircle` utility class to an element. Set `--ae-squircle-radius` to a length or percentage on the element or an ancestor. Browsers that support `corner-shape: squircle` use the full radius (default `1em`). Other browsers use ordinary rounded corners at half that radius (default `0.5em`).
 
 ```css
